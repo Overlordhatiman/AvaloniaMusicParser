@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:asyncImageLoader="using:AsyncImageLoader"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaMusicParser.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="using:PlaylistParser.Core.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaMusicParser.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="AvaloniaMusicParser">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+<ScrollViewer VerticalScrollBarVisibility="Auto">
+   <StackPanel Margin="10">
+        <TextBox Watermark="Enter playlist URL..." Text="{Binding Url}" />
+        <Button Margin="0,5,0,10" Command="{Binding ParseCommand}" Content="Parse"/>
+
+        <TextBlock Text="{Binding Playlist.Name}" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Text="{Binding Playlist.Description}" FontStyle="Italic"/>   
+        <Image asyncImageLoader:ImageLoader.Source="{Binding Playlist.AvatarUrl}"
+                   Width="100" 
+                   Height="100"
+                   Margin="0,0,10,0"
+                   Stretch="UniformToFill" />
+
+        <ListBox ItemsSource="{Binding Playlist.Songs}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:Song">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding Title}" Width="200"/>
+                        <TextBlock Text="{Binding Artist}" Width="200"/>
+                        <TextBlock Text="{Binding Album}" Width="200"/>
+                        <TextBlock Text="{Binding Duration}" Width="60"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+</ScrollViewer>
+
+</Window>
